@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="theme-color" content="#07111f">
+  <title>Constructor visual | Talentboard</title>
+  <link rel="stylesheet" href="builder.css">
+</head>
+<body>
+  <div class="builder-shell">
+    <header class="builder-topbar">
+      <div class="brand"><span>TB</span><div><strong>Constructor visual</strong><small>Talentboard · editor avanzado</small></div></div>
+      <div class="save-area">
+        <span id="saveState" class="save-state">Sin cambios pendientes</span>
+        <button id="undoBtn" class="btn ghost" type="button" title="Deshacer (Ctrl+Z)">↶ Deshacer</button>
+        <button id="redoBtn" class="btn ghost" type="button" title="Rehacer (Ctrl+Y)">↷ Rehacer</button>
+        <button id="previewBtn" class="btn ghost" type="button">Abrir vista previa</button>
+        <button id="exportBtn" class="btn ghost" type="button">Exportar proyecto</button>
+        <label class="btn ghost file-btn">Importar proyecto<input id="importInput" type="file" accept="application/json,.json"></label>
+        <button id="saveBtn" class="btn primary" type="button">Guardar cambios</button>
+      </div>
+    </header>
+
+    <aside class="left-panel panel">
+      <div class="panel-head">
+        <span>Estructura</span>
+        <small id="totalTimeSummary">0 bloques</small>
+      </div>
+
+      <div class="block-list-wrap">
+        <button id="generalBtn" class="general-btn" type="button">
+          <span class="block-num">⚙</span>
+          <span class="block-copy"><strong>Configuración general</strong><span>Marca, textos y tema</span></span>
+        </button>
+        <div id="blockList" class="block-list"></div>
+      </div>
+
+      <div class="panel-section">
+        <div class="panel-title">Crear bloque</div>
+        <div class="block-create-grid">
+          <button class="mini-create" data-kind="role" type="button"><strong>+ Rol</strong><span>Bloque con contenido</span></button>
+          <button class="mini-create" data-kind="intro" type="button"><strong>+ Presentación</strong><span>Pantalla central</span></button>
+          <button class="mini-create" data-kind="questions" type="button"><strong>+ Preguntas</strong><span>Cierre / discusión</span></button>
+        </div>
+        <div class="block-ops">
+          <button id="blockUpBtn" class="mini-btn" type="button">↑ Subir</button>
+          <button id="blockDownBtn" class="mini-btn" type="button">↓ Bajar</button>
+          <button id="duplicateBlockBtn" class="mini-btn" type="button">Duplicar</button>
+          <button id="deleteBlockBtn" class="mini-btn danger-text" type="button">Eliminar</button>
+        </div>
+      </div>
+
+      <div class="panel-section">
+        <div class="panel-title">Agregar componente</div>
+        <div id="palette" class="palette">
+          <button draggable="true" data-type="card" class="palette-item"><strong>Tarjeta</strong><span>Título + texto</span></button>
+          <button draggable="true" data-type="metric" class="palette-item"><strong>Métrica</strong><span>Dato destacado</span></button>
+          <button draggable="true" data-type="text" class="palette-item"><strong>Texto ancho</strong><span>Nota o explicación</span></button>
+          <button draggable="true" data-type="list" class="palette-item featured-tool"><strong>Lista</strong><span>Simple o por bloques</span></button>
+          <button draggable="true" data-type="section" class="palette-item"><strong>Encabezado</strong><span>Nueva sección</span></button>
+          <button draggable="true" data-type="callout" class="palette-item"><strong>Destacado</strong><span>Mensaje importante</span></button>
+          <button draggable="true" data-type="image" class="palette-item"><strong>Imagen</strong><span>URL o archivo local</span></button>
+          <button draggable="true" data-type="table" class="palette-item featured-tool"><strong>Tabla / cuadros</strong><span>Filas, columnas y celdas</span></button>
+          <button draggable="true" data-type="columns" class="palette-item featured-tool"><strong>Columnas</strong><span>Diseño tipo Word</span></button>
+          <button draggable="true" data-type="chart" class="palette-item featured-tool"><strong>Gráfico</strong><span>Barras, donut, líneas y más</span></button>
+          <button draggable="true" data-type="divider" class="palette-item"><strong>Separador</strong><span>Línea visual</span></button>
+          <button draggable="true" data-type="spacer" class="palette-item"><strong>Espaciador</strong><span>Separación libre</span></button>
+        </div>
+        <p class="drag-help">Haz clic para agregar o arrastra al lienzo. Tablas y columnas se ajustan al contenido. Los bloques también se pueden arrastrar para reordenarlos.</p>
+      </div>
+
+      <div class="panel-section collaboration-panel">
+        <div class="panel-title">Colaboración por roles</div>
+        <p class="collab-help">Cada archivo de rol modifica únicamente ese rol. Puedes importar varios archivos de compañeros a la vez.</p>
+        <div id="roleShareStatus" class="role-share-status">Selecciona un rol para compartirlo.</div>
+        <button id="exportRoleBtn" class="mini-btn collab-primary" type="button">Exportar rol actual</button>
+        <label class="mini-btn file-btn collab-file">Importar uno o varios roles<input id="importRoleInput" type="file" accept="application/json,.json" multiple></label>
+      </div>
+
+      <div class="panel-section compact utility-links">
+        <button id="restoreBackupBtn" class="subtle-link" type="button">Recuperar guardado anterior</button>
+        <button id="resetBtn" class="danger-link" type="button">Restaurar contenido original</button>
+      </div>
+    </aside>
+
+    <main class="canvas-area">
+      <div class="canvas-toolbar">
+        <div><span id="canvasEyebrow">Editando</span><strong id="canvasTitle">Talentboard</strong></div>
+        <div class="toolbar-actions">
+          <div class="canvas-view-tools" aria-label="Controles de vista del lienzo">
+            <button id="zoomOutBtn" class="btn ghost compact" type="button" title="Alejar">−</button>
+            <button id="zoomLabel" class="btn ghost compact zoom-label" type="button" title="Restablecer zoom">100%</button>
+            <button id="zoomInBtn" class="btn ghost compact" type="button" title="Acercar">+</button>
+            <button id="gridToggleBtn" class="btn ghost compact" type="button" title="Mostrar cuadrícula">▦</button>
+          </div>
+          <button id="duplicateBtn" class="btn ghost" type="button">Duplicar elemento</button>
+          <button id="deleteBtn" class="btn ghost danger" type="button">Eliminar elemento</button>
+        </div>
+      </div>
+
+      <section id="canvas" class="canvas" aria-label="Lienzo de componentes">
+        <div id="sectionBar" class="section-bar hidden" aria-label="Secciones del bloque"></div>
+        <div id="slideSurface" class="slide-surface">
+          <div id="canvasHeader" class="canvas-header-card"></div>
+          <div id="componentCanvas" class="component-canvas"></div>
+          <div id="dropHint" class="drop-hint">Suelta aquí para agregar un componente</div>
+        </div>
+      </section>
+    </main>
+
+    <aside class="right-panel panel">
+      <div class="panel-head"><span>Propiedades</span><small id="inspectorHint">Configuración</small></div>
+      <div id="inspector" class="inspector"></div>
+    </aside>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <script src="../default-data.js"></script>
+  <script src="builder.js"></script>
+</body>
+</html>

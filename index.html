@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07111f">
+  <title>Talentboard | Presentación</title>
+  <meta name="description" content="Talentboard interactivo preparado para presentación pública y navegación manual por bloques.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="timing-disabled durations-hidden auto-advance-disabled audience-mode">
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div id="brandMark" class="brand-mark">TB</div>
+        <div class="brand-copy">
+          <strong id="brandName">Talentboard</strong>
+          <span id="brandSubtitle">Sesión ejecutiva por roles</span>
+        </div>
+      </div>
+
+      <div class="session-meta" aria-live="polite">
+        <span id="phaseMeta">Bloque 1 de 7</span>
+        <strong id="phaseTitle">Presentación</strong>
+        <small id="phaseSection" class="phase-section"></small>
+      </div>
+
+      <div class="timer-cluster">
+        <div class="timer-card">
+          <span id="currentBlockLabel">Bloque actual</span>
+          <strong id="stageTimer">02:00</strong>
+        </div>
+        <div class="timer-card subdued">
+          <span id="totalTimeLabel">Tiempo total</span>
+          <strong id="totalTimer">15:00</strong>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button id="pauseBtn" class="icon-button" type="button" title="Pausar">Ⅱ</button>
+        <button id="restartBtn" class="icon-button" type="button" title="Reiniciar">↻</button>
+      </div>
+
+      <div class="presentation-actions">
+        <button id="fullscreenBtn" class="presentation-button" type="button" title="Pantalla completa (F)"><span aria-hidden="true">⛶</span><strong>Pantalla completa</strong></button>
+      </div>
+    </header>
+
+    <aside class="sidebar" aria-label="Recorrido de la presentación">
+      <div class="sidebar-heading">
+        <span id="agendaLabel">Agenda</span>
+        <strong id="agendaTotal">7 bloques</strong>
+      </div>
+      <div id="agenda" class="agenda"></div>
+    </aside>
+
+    <section class="workspace">
+      <div id="stage" class="stage">
+        <div id="pausedBadge" class="paused-badge">Pausado</div>
+        <div id="screenRoot" class="screen-root"></div>
+      </div>
+
+      <footer class="controlbar">
+        <div class="progress-wrap">
+          <div class="progress-head">
+            <span id="stageCounter">00:00 / 15:00</span>
+            <span id="progressLabel">Sesión en curso</span>
+          </div>
+          <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+        </div>
+
+        <div class="nav-actions">
+          <button id="prevBtn" class="nav-button" type="button">← Anterior</button>
+          <button id="nextBtn" class="nav-button primary" type="button">Siguiente →</button>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <script src="default-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
